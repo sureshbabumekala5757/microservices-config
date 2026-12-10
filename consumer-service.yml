@@ -50,3 +50,15 @@ management:
   endpoint:
     health:
       show-details: always
+      
+      
+      
+      
+logging:
+  file:
+    name: logs/consumer-service.log
+  level:
+    root: INFO
+    com.example.demo: INFO
+  pattern:
+    file: "%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] %logger{36} - %msg%n"    

@@ -16,4 +16,9 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info,circuitbreakers,circuitbreakerevents    
+        include: health,info,circuitbreakers,circuitbreakerevents
+
+
+logging:
+  file:
+    name: logs/customer-service.log        
