@@ -22,6 +22,7 @@ spring:
                 - Path=/consumer/v3/api-docs
               filters:
                 - StripPrefix=1
+                
             - id: customer-service
               uri: lb://CUSTOMER-SERVICE
               predicates:
@@ -31,6 +32,21 @@ spring:
               uri: lb://CONSUMER-SERVICE
               predicates:
                 - Path=/consumer/**
+            
+            - id: customer-actuator
+              uri: lb://CUSTOMER-SERVICE
+              predicates:
+                - Path=/customer-actuator/**
+              filters:
+                - StripPrefix=1
+
+
+            - id: consumer-actuator
+              uri: lb://CONSUMER-SERVICE
+              predicates:
+                - Path=/consumer-actuator/**
+              filters:
+                - StripPrefix=1            
 
 springdoc:
   swagger-ui:
@@ -52,4 +68,5 @@ eureka:
     prefer-ip-address: true
     lease-renewal-interval-in-seconds: 5
     lease-expiration-duration-in-seconds: 15
-    
+   
+ 
