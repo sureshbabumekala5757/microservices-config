@@ -15,7 +15,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info,metrics,beans,mappings,circuitbreakers,circuitbreaker-events
+        include: health,info,metrics,prometheus,beans,mappings,circuitbreakers,circuitbreaker-events
   endpoint:
     health:
       show-details: always        
